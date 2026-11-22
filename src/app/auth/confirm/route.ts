@@ -16,8 +16,11 @@ export async function GET(request: NextRequest) {
             token_hash: tokenHash,
         });
         if (!error) {
-            redirect("/");
+            // パスワード再設定のリンクなら、新しいパスワードの入力へ
+            if (type === "recovery")
+            redirect("/reset-password/update");
         }
+        redirect("/");
     }
 
     // リンクが古い・もう使われた・書きかえられている

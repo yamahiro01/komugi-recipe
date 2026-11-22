@@ -12,6 +12,9 @@ export default function LoginPage() {
             <h1>ログイン</h1>
             <LoginForm />
             <p>
+                <Link href="/reset-password">パスワードを忘れた方</Link>
+            </p>
+            <p>
                 はじめての方は <Link href="/signup">会員登録</Link>
             </p>
         </main>
