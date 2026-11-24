@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getArticles } from "@/lib/wp";
+import { formatDate } from "@/lib/date";
 
 export const metadata: Metadata = {
     title: "レシピ一覧",
 };
-
-// "2026-11-24T10:00:00" → "2026.11.24"
-function formatDate(date: string): string {
-    return date.slice(0, 10).replaceAll("-", ".");
-}
 
 export default async function ArticlesPage() {
     const articles = await getArticles();
