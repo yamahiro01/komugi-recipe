@@ -22,6 +22,7 @@ export async function Header() {
         <header>
             <Link href="/">料理教室こむぎ</Link>
             <nav>
+                <Link href="/articles">レシピ一覧</Link>
                 {userId ? (
                     <>
                         <span>{displayName ?? "会員"} さん</span>
