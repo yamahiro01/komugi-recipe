@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate } from "@/lib/date";
 import { getArticleContent, getArticleSummary } from "@/lib/wp";
+import { getMembership, type Membership } from "@/lib/membership";
 
 export async function generateMetadata({
     params,
@@ -26,8 +27,12 @@ export default async function ArticlePage({
 
     const isMembersOnly = article.status === "private";
 
-    // 3-3 では、会員限定の記事は誰にも本文を出さない（会員の判定は 3-4 で入れる）
-    const content = isMembersOnly ? null : await getArticleContent(article.id);
+    // 会員限定の記事のときだけ、会員かどうかを調べる
+    const membership = isMembersOnly ? await getMembership() : null;
+    const canRead = !isMembersOnly || membership === "member";
+
+    // 読める人のときだけ本文を取りに行く
+    const content = canRead ? await getArticleContent(article.id) : null;
 
     return (
         <main>
@@ -41,17 +46,34 @@ export default async function ArticlePage({
                 ) : (
                     <>
                         <div dangerouslySetInnerHTML={{ __html: article.excerpt.rendered }} />
-                        <section>
-                            <h2>この続きは会員限定です</h2>
-                            <p>会員になると、すべてのレシピを読めます。</p>
-                            <Link href="/signup">会員登録</Link>
-                            <Link href="/login">ログイン</Link>
-                        </section>
+                        <MembersOnlyNotice membership={membership} />
                     </>
                 )}
             </article>
 
             <Link href="/articles">レシピ一覧へ戻る</Link>
         </main>
+    );
+}
+
+// 会員限定の記事を読めない人への案内
+function MembersOnlyNotice({ membership }: { membership: Membership | null }) {
+    if (membership === "free") {
+        return (
+            <section>
+                <h2>この続きは会員限定です</h2>
+                <p>月額プランに登録すると、すべてのレシピを読めます。</p>
+                <p>（お申し込みページは準備中です）</p>
+            </section>
+        );
+    }
+
+    return (
+        <section>
+            <h2>この続きは会員限定です</h2>
+            <p>会員になると、すべてのレシピを読めます。</p>
+            <Link href="/signup">会員登録</Link>
+            <Link href="/login">ログイン</Link>
+        </section>
     );
 }
