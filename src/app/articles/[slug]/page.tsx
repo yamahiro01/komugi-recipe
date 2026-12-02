@@ -63,7 +63,7 @@ function MembersOnlyNotice({ membership }: { membership: Membership | null }) {
             <section>
                 <h2>この続きは会員限定です</h2>
                 <p>月額プランに登録すると、すべてのレシピを読めます。</p>
-                <p>（お申し込みページは準備中です）</p>
+                <Link href="/pricing">月額プランに申し込む</Link>
             </section>
         );
     }
