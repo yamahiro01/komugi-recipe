@@ -25,7 +25,9 @@ export async function syncSubscription(subscriptionId: string): Promise<void> {
         status: subscription.status,
         price_id: item.price.id,
         current_period_end: new Date(item.current_period_end * 1000).toISOString(),
-        cancel_at_period_end: subscription.cancel_at_period_end,
+        // 解約の予約は、cancel_at_period_end か cancel_at のどちらかで届く（API の版による）
+        cancel_at_period_end:
+            subscription.cancel_at_period_end || subscription.cancel_at !== null,
         updated_at: new Date().toISOString(),
     });
 

@@ -26,6 +26,7 @@ export async function Header() {
                 {userId ? (
                     <>
                         <span>{displayName ?? "会員"} さん</span>
+                        <Link href="/mypage">マイページ</Link>
                         <form action={logout}>
                             <button type="submit">ログアウト</button>
                         </form>
