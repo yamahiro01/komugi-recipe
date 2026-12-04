@@ -17,10 +17,12 @@ export async function GET(request: NextRequest) {
         });
         if (!error) {
             // パスワード再設定のリンクなら、新しいパスワードの入力へ
-            if (type === "recovery")
-            redirect("/reset-password/update");
+            if (type === "recovery") {
+                redirect("/reset-password/update");
+            }
+            // 会員登録の確認なら、マイページへ
+            redirect("/mypage");
         }
-        redirect("/");
     }
 
     // リンクが古い・もう使われた・書きかえられている
