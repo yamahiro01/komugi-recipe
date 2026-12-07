@@ -24,19 +24,25 @@ export async function POST(request: NextRequest) {
         return new Response("署名が正しくありません", { status: 400 });
     }
 
-    switch (event.type) {
-        case "checkout.session.completed": {
-            const session = event.data.object;
-            if (session.mode === "subscription" && typeof session.subscription === "string") {
-                await syncSubscription(session.subscription);
+    try {
+        switch (event.type) {
+            case "checkout.session.completed": {
+                const session = event.data.object;
+                if (session.mode === "subscription" && typeof session.subscription === "string") {
+                    await syncSubscription(session.subscription);
+                }
+                break;
             }
-            break;
+            case "customer.subscription.created":
+            case "customer.subscription.updated":
+            case "customer.subscription.deleted":
+                await syncSubscription(event.data.object.id);
+                break;
         }
-        case "customer.subscription.created":
-        case "customer.subscription.updated":
-        case "customer.subscription.deleted":
-            await syncSubscription(event.data.object.id);
-            break;
+    } catch (error) {
+        // 500 を返すと、Stripe があとで送り直してくれる
+        console.error("Webhook の処理に失敗しました:", error);
+        return new Response("処理に失敗しました", { status: 500 });
     }
 
     // 受け取ったことを Stripe に伝える

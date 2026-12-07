@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate } from "@/lib/date";
 import { getArticleContent, getArticleSummary } from "@/lib/wp";
-import { getMembership, type Membership } from "@/lib/membership";
+import { getMembership, canReadArticle, type Membership } from "@/lib/membership";
 
 export async function generateMetadata({
     params,
@@ -29,7 +29,7 @@ export default async function ArticlePage({
 
     // 会員限定の記事のときだけ、会員かどうかを調べる
     const membership = isMembersOnly ? await getMembership() : null;
-    const canRead = !isMembersOnly || membership === "member";
+    const canRead = canReadArticle(isMembersOnly, membership);
 
     // 読める人のときだけ本文を取りに行く
     const content = canRead ? await getArticleContent(article.id) : null;

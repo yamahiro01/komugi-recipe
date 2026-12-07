@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "vitest",
     "types:supabase": "supabase gen types typescript --project-id hzitjzywplxqwttucvqe --schema public > src/types/database.ts"
   },
   "dependencies": {
@@ -25,6 +26,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "supabase": "^3.5.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   }
 }

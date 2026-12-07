@@ -12,7 +12,6 @@ export default async function SignupPage() {
     const supabase = await createClient();
     const { data } = await supabase.auth.getClaims();
     if (data?.claims.sub) redirect("/mypage");
-    
     return (
         <main>
             <h1>会員登録</h1>

@@ -27,7 +27,6 @@ export default async function MyPage() {
         .select("status, current_period_end, cancel_at_period_end")
         .eq("user_id", userId)
         .order("updated_at", { ascending: false });
-    
     if (error) {
         console.error("mypage error:", error.message);
     }
@@ -36,7 +35,6 @@ export default async function MyPage() {
     const list = subscriptions ?? [];
     const subscription =
         list.find((item) => item.status === "active") ?? list[0] ?? null;
-    
     return (
         <main>
             <h1>マイページ</h1>
