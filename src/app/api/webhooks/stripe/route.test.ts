@@ -79,6 +79,7 @@ describe("署名の確認", () => {
         });
         const response = await POST(request);
         expect(response.status).toBe(400);
+        expect(syncSubscription).not.toHaveBeenCalled();
     });
 });
 

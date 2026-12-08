@@ -42,12 +42,12 @@ describe("toSubscriptionRow（Stripe の契約 → DB の1行）", () => {
         });
     });
 
-    it("ポータルで解約すると cancel_at に日時が入る → 解約予定として保存", () => {
+    it("cancel_at に日時が入った場合（ポータルの解約）も、解約予定として保存", () => {
         const row = toSubscriptionRow(makeSubscription({ cancel_at: 1798873918 }), NOW);
         expect(row?.cancel_at_period_end).toBe(true);
     });
 
-    it("古いやり方（cancel_at_period_end: true）でも解約予定として保存", () => {
+    it("cancel_at_period_end: true で予約された場合も、解約予定として保存", () => {
         const row = toSubscriptionRow(makeSubscription({ cancel_at_period_end: true }), NOW);
         expect(row?.cancel_at_period_end).toBe(true);
     });
