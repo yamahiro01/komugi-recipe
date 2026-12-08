@@ -23,6 +23,7 @@ export default async function PricingPage() {
                 <PlanAction membership={membership} />
             </section>
             <p>※ ポートフォリオ用の架空のサービスです。テスト用の決済なので、実際には請求されません。</p>
+            <p>お試し用のカード番号：4242 4242 4242 4242（有効期限は未来の日付、セキュリティコードは好きな3桁）</p>
         </main>
     );
 }
