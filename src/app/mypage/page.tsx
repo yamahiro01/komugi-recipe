@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateJst } from "@/lib/date";
 import { openPortal } from "@/app/mypage/actions";
+import { isDemoUser } from "@/lib/demo";
 
 export const metadata: Metadata = {
     title: "マイページ",
@@ -35,6 +36,7 @@ export default async function MyPage() {
     const list = subscriptions ?? [];
     const subscription =
         list.find((item) => item.status === "active") ?? list[0] ?? null;
+    const isDemo = isDemoUser(userId, process.env.DEMO_USER_ID);
     return (
         <main>
             <h1>マイページ</h1>
@@ -46,11 +48,15 @@ export default async function MyPage() {
                 ) : (
                     <SubscriptionStatus subscription={subscription} />
                 )}
-                {subscription && (
-                    <form action={openPortal}>
-                        <button type="submit">契約の確認・解約</button>
-                    </form>
-                )}
+                {subscription &&
+                    (isDemo ? (
+                        <p>デモ用アカウントのため、契約の確認・解約はできません。</p>
+                    ) : (
+                        <form action={openPortal}>
+                            <button type="submit">契約の確認・解約</button>
+                        </form>
+                    ))
+                }
             </section>
         </main>
     );
