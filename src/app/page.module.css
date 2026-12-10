@@ -62,6 +62,7 @@
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 1.2rem;
+  text-align: center;
 }
 
 .demoTitle {
@@ -77,6 +78,8 @@
   padding: 1.6rem;
   background: var(--cream);
   border-radius: 0.8rem;
+  /* 表は中央揃えだと読みにくいので左に戻す */
+  text-align: left;
 }
 
 .demoList dt {
