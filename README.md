@@ -1,36 +1,159 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 料理教室こむぎ（会員制レシピサイト）
 
-## Getting Started
+架空の料理教室「こむぎ」のレシピサイトです。無料のレシピと会員限定のレシピがあり、月額 980円のプランに申し込むと、限定レシピがすべて読めるようになります。
 
-First, run the development server:
+ポートフォリオ用に作りました。決済は **Stripe のテストモード** なので、実際にお金はかかりません。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**公開 URL**：https://komugi-recipe.vercel.app
+
+---
+
+## 試しかた
+
+### 1. デモ用アカウントでログインする（いちばん手軽）
+
+会員になった状態を、すぐに見られます。
+
+| メールアドレス | パスワード |
+|---|---|
+| `demo@mtfieldworks.com` | `Komugi-Demo-2026` |
+
+ログインしたら、会員限定のレシピ（「教室で人気のハンバーグ」など）を開いてみてください。本文まで読めます。
+
+デモ用アカウントでは、パスワードの変更と解約ができないようにしています。
+
+### 2. 自分で会員登録して、申し込みから試す
+
+1. 「会員登録」からメールアドレスで登録し、届いた確認メールのリンクを開く
+2. 「料金プラン」で「申し込む」を押し、Stripe の決済画面で次のテスト用カードを入れる
+   - カード番号：`4242 4242 4242 4242`
+   - 有効期限：未来の日付ならなんでも
+   - セキュリティコード：好きな3桁
+3. 限定レシピが読めるようになる
+4. 「マイページ」→「契約の確認・解約」から解約もできる（期間の終わりまでは読めます）
+
+---
+
+## 使った技術
+
+| 技術 | 役割 |
+|---|---|
+| Next.js 16（App Router）/ TypeScript | 画面、会員かどうかの判定、Stripe からのお知らせ（Webhook）の受け口 |
+| Supabase | ログイン（Auth）と DB（PostgreSQL） |
+| Stripe（テストモード） | 決済画面（Checkout）と、解約・カード変更の画面（Customer Portal） |
+| WordPress（ヘッドレス CMS） | レシピ記事の管理。画面は持たず、REST API で記事を渡すだけ |
+| Resend | 登録確認・パスワード再設定のメール送信 |
+| Vercel | 公開、毎日の定期実行（Schedules） |
+| Vitest | テスト |
+
+## 全体の構成
+
+```mermaid
+flowchart LR
+    U["ブラウザ"] --> N["Next.js<br/>（Vercel）"]
+    N -->|ログイン・契約の確認| S[("Supabase<br/>Auth / DB")]
+    N -->|記事を取得| W["WordPress<br/>（記事の管理）"]
+    N -->|決済・解約の画面へ| ST["Stripe<br/>（テストモード）"]
+    ST -->|Webhook：決済・更新・解約を知らせる| N
+    N -->|契約状況を書きこむ| S
+    S -->|確認メール| R["Resend"]
+    V["Vercel Schedules"] -->|毎日1回| N
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 申し込みから会員になるまで
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. 会員が `/pricing` で「申し込む」を押す
+2. Stripe の決済画面で支払う
+3. Stripe が `/api/webhooks/stripe` に「支払いが終わった」と知らせる（Webhook）
+4. Next.js が Supabase の `subscriptions` に契約を書きこむ
+5. 限定レシピを開くと、サーバーが `subscriptions` を見て、会員なら本文を返す
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## なぜこう作ったか
 
-To learn more about Next.js, take a look at the following resources:
+会員制のサイトでは、「会員でない人に限定記事の本文が見えてしまう」ことと、「払ったのに会員にならない」ことが一番の事故になります。この2つを防ぐことを中心に組み立てました。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 1. 会員かどうかは、サーバーだけで判定する
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+ブラウザ側で「会員でなければ本文を隠す」形にすると、隠しているだけで本文自体はブラウザに届いてしまいます。そこで、会員かどうかの判定はサーバーで行い、**会員でない人には本文をそもそも送らない**ようにしました。WordPress から本文を取りに行くのも、読んでいいと決まったあとだけです。
 
-## Deploy on Vercel
+### 2. 限定記事のページは使い回さない
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Next.js は、一度作ったページを使い回して速く表示することがあります。限定記事の本文が入ったページが使い回されると、会員でない人にも見えてしまいます。記事を取る処理はキャッシュせず、見に来た人ごとに毎回判定しています。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. 限定記事は WordPress で「非公開」にする
+
+WordPress の REST API は、公開記事なら誰にでも返します。限定記事を「公開」にしておくと、このサイトを通らずに WordPress から直接読めてしまいます。限定記事は「非公開」で投稿し、Next.js のサーバーだけが**記事を読むための専用ユーザー**のアプリケーションパスワードで取得します。管理者のパスワードはどこにも置いていません。
+
+### 4. 契約の状態を変えるのは、Stripe の Webhook だけ
+
+決済完了の画面で DB を書きかえる作りだと、支払いの直後にブラウザを閉じた人は会員になりません。翌月の自動更新や、Stripe の画面での解約も、このサイトを通らないので反映されません。
+
+そこで、契約の状態は **Stripe からのお知らせ（Webhook）を受けたときだけ**書きかえるようにしました。
+
+| 対策 | 内容 |
+|---|---|
+| 本物のお知らせか確かめる | Stripe の署名を検証し、ニセのお知らせでは DB を変えない |
+| 同じお知らせが2回来る・順番が入れ替わる | お知らせの中身をそのまま信じず、Stripe から最新の契約状態を取り直して上書きする |
+| 処理に失敗したとき | 500 を返して、Stripe に送り直してもらう |
+
+### 5. DB は本人の行しか読めないようにする（RLS）
+
+Supabase の RLS（行ごとの権限）で、会員は自分の契約しか読めません。契約の書きこみは Webhook（サーバー専用の鍵）だけに限っています。
+
+### 6. 無料プランの一時停止を防ぐ
+
+Supabase の無料プランは、しばらく使われないと一時停止します。見てもらったときに止まっていると困るので、Vercel Schedules で毎日1回 DB にアクセスしています。この入り口は、合言葉（`CRON_SECRET`）を知っている Vercel からしか呼べません。
+
+### 7. デモ用アカウントを壊されないようにする
+
+公開しているデモ用アカウントのパスワードが変えられると、ほかの人が試せなくなります。画面のボタンを隠すだけでなく、**サーバー側の処理でも**パスワードの変更と解約を止めています。
+
+### 8. どんな記事が来ても、表示が崩れないようにする
+
+WordPress の本文は、書く人によってスペーサーやインラインコードなどが混ざることがあります。記事の書き方に頼らず、表示する側の CSS で見た目をそろえています。
+
+---
+
+## テスト
+
+壊れると困る部分に、Vitest でテストを書いています（45件）。
+
+| 対象 | 内容 |
+|---|---|
+| 会員の判定 | 契約の状態ごとに、会員になるか・記事を読めるか |
+| Webhook | 署名がない・正しくないときに断るか、失敗したら 500 を返すか |
+| 契約の変換 | Stripe の契約データを、DB に入れる形に正しく直せるか |
+| 日付 | 日本時間で日付を正しく表示できるか |
+| 定期実行の合言葉 | 合言葉が違う・ないときに断るか |
+| デモ用アカウント | デモ用かどうかを正しく見分けるか（設定がないときは、だれもデモ扱いしない） |
+
+```bash
+npm test
+```
+
+---
+
+## 手元で動かす
+
+```bash
+npm install
+npm run dev
+```
+
+`.env.local` に、次の環境変数が必要です（値はこのリポジトリには含めていません）。
+
+| 変数 | 内容 |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase の URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase の公開用キー |
+| `SUPABASE_SECRET_KEY` | Supabase のサーバー専用キー（Webhook で使う） |
+| `STRIPE_SECRET_KEY` | Stripe のシークレットキー（テストモード） |
+| `STRIPE_PRICE_ID` | 月額プランの価格 ID |
+| `STRIPE_WEBHOOK_SECRET` | Webhook の署名を確かめるための値 |
+| `WP_API_URL` | WordPress の URL |
+| `WP_APP_USER` / `WP_APP_PASSWORD` | 記事を読むための専用ユーザーと、アプリケーションパスワード |
+| `SITE_URL` | このサイトの URL（Stripe から戻ってくる先） |
+| `CRON_SECRET` | 定期実行の合言葉 |
+| `DEMO_USER_ID` | デモ用アカウントのユーザー ID |
