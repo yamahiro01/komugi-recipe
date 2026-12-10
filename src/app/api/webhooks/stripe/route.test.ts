@@ -16,7 +16,7 @@ function makeEvent(type: string, object: Record<string, unknown>): string {
     return JSON.stringify({ id: "evt_test_1", object: "event", type, data: { object } });
 }
 
-// お知らせに、本物と同じやり方で印鑑（署名）を押して送る
+// お知らせに印鑑（署名）を押して送る。鍵は、郵便受け（route.ts）と同じテスト用の鍵
 function signedRequest(payload: string, secret = SECRET): NextRequest {
     const signature = stripe.webhooks.generateTestHeaderString({ payload, secret });
     return new NextRequest("http://localhost:3000/api/webhooks/stripe", {
