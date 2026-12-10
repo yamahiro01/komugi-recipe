@@ -1,150 +1,166 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
+/* ===== HERO ===== */
+.hero {
+  padding: 10rem 0;
+  background: var(--wheat-light);
+  text-align: center;
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
+.heroLead {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--wheat-dark);
+  letter-spacing: 0.1em;
+}
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+.heroTitle {
+  margin: 0.8rem 0 2.4rem;
+  font-size: 4.8rem;
+}
 
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+.heroText {
+  margin-bottom: 4rem;
+}
+
+/* このかたまりの途中では折り返さない */
+.phrase {
+  display: inline-block;
+}
+
+/* ===== SECTION ===== */
+.section {
+  padding: 8rem 0;
+}
+
+.sectionWhite {
+  background: var(--white);
+}
+
+.sectionTitle {
+  margin-bottom: 2.4rem;
+  font-size: 2.8rem;
+}
+
+.center {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+/* ===== ABOUT / DEMO ===== */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.8rem;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
 }
 
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+.about p + p {
+  margin-top: 1.2rem;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+.demo {
+  padding: 3.2rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+.demoTitle {
+  margin-bottom: 0.8rem;
+  font-size: 2rem;
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+.demoList {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem 1.6rem;
+  margin: 1.6rem 0;
+  padding: 1.6rem;
+  background: var(--cream);
+  border-radius: 0.8rem;
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
+.demoList dt {
+  color: var(--muted);
 }
 
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+.demoList dd {
+  font-weight: 700;
+  word-break: break-all;
 }
 
-.ctas a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+.note {
+  margin-bottom: 2.4rem;
+  font-size: max(1.2rem, 11px);
+  color: var(--muted);
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+/* ===== ARTICLES ===== */
+.articleList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.more {
+  margin-top: 4rem;
+  text-align: center;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.more a {
+  color: var(--wheat-dark);
+  font-weight: 700;
+}
+
+/* ===== PLAN ===== */
+.plan {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4rem 3.2rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  text-align: center;
+}
+
+.planName {
+  font-size: 2rem;
+}
+
+.price {
+  margin: 1.6rem 0 2.4rem;
+}
+
+.priceNumber {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--wheat-dark);
+}
+
+.planList {
+  margin-bottom: 3.2rem;
+}
+
+/* ===== SP ===== */
+@media (max-width: 767px) {
+  .hero {
+    padding: 6.4rem 0;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-}
-
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+  .heroTitle {
+    font-size: 3.6rem;
   }
 
-  .intro {
-    gap: 16px;
+  .section {
+    padding: 5.6rem 0;
   }
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+  .about {
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .articleList {
+    grid-template-columns: 1fr;
   }
-}
-
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
 }

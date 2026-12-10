@@ -22,10 +22,11 @@ export type ArticleSummary = {
 // 要約（本文なし）で使う項目
 const SUMMARY_FIELDS = "id,slug,date,status,title,excerpt";
 
-export async function getArticles(): Promise<ArticleSummary[]> {
+// perPage：何件取るか。書かなければ 20件
+export async function getArticles(perPage = 20): Promise<ArticleSummary[]> {
     const params = new URLSearchParams({
         status: "publish,private",
-        per_page: "20",
+        per_page: String(perPage),
         _fields: SUMMARY_FIELDS,
     });
 

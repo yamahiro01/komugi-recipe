@@ -1,0 +1,35 @@
+.card {
+  max-width: 56rem;
+  padding: 4.8rem 4rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 2rem;
+  font-size: 2.6rem;
+}
+
+.text {
+  line-height: 1.9;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-top: 3.2rem;
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 3.2rem 2rem;
+  }
+
+  .title {
+    font-size: 2.2rem;
+  }
+}

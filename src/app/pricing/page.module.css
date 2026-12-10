@@ -1,0 +1,72 @@
+.title {
+  text-align: center;
+}
+
+.plan {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4.8rem 3.2rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  text-align: center;
+}
+
+.planName {
+  font-size: 2rem;
+}
+
+.price {
+  margin: 1.6rem 0 2.4rem;
+}
+
+.priceNumber {
+  font-family: var(--font-heading);
+  font-size: 4.8rem;
+  font-weight: 700;
+  color: var(--wheat-dark);
+}
+
+/* 箱は中央に置き、中の文字は左ぞろえにする */
+.planList {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 3.2rem;
+  text-align: left;
+}
+
+.planList li::before {
+  content: "✓";
+  margin-right: 0.8rem;
+  color: var(--wheat-dark);
+  font-weight: 700;
+}
+
+.actionText {
+  margin-bottom: 1.6rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+}
+
+.testNote {
+  max-width: 48rem;
+  margin: 3.2rem auto 0;
+  padding: 2rem 2.4rem;
+  background: var(--wheat-light);
+  border-radius: 0.8rem;
+  font-size: max(1.3rem, 12px);
+}
+
+.testNote p + p {
+  margin-top: 0.8rem;
+}
+
+.nowrap {
+  white-space: nowrap;
+}

@@ -1,0 +1,101 @@
+/* ===== 白いカード ===== */
+.card {
+  max-width: 48rem;
+  padding: 4.8rem 4rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+}
+
+.title {
+  margin-bottom: 3.2rem;
+  font-size: 2.6rem;
+  text-align: center;
+}
+
+.lead {
+  margin-bottom: 2.4rem;
+}
+
+/* ===== フォーム ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.label {
+  font-size: max(1.3rem, 12px);
+  font-weight: 700;
+}
+
+.input {
+  width: 100%;
+  padding: 1.2rem 1.6rem;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  /* iPhone は 16px より小さい入力欄を触ると、画面が勝手に拡大されるため */
+  font-size: max(1.6rem, 16px);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.input:focus {
+  background: var(--white);
+  border-color: var(--wheat);
+}
+
+.error {
+  padding: 1.2rem 1.6rem;
+  background: var(--error-bg);
+  border-radius: 0.8rem;
+  color: var(--error);
+  font-size: max(1.3rem, 12px);
+}
+
+.submit {
+  width: 100%;
+  margin-top: 0.8rem;
+  border: none;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* 送ったあとの案内 */
+.done {
+  line-height: 1.9;
+  text-align: center;
+}
+
+/* ===== 下のリンク ===== */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 3.2rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--line);
+  font-size: max(1.3rem, 12px);
+  text-align: center;
+}
+
+.links a {
+  color: var(--wheat-dark);
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 3.2rem 2rem;
+  }
+}

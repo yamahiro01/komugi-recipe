@@ -1,0 +1,63 @@
+.header {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem 2.4rem;
+  padding: 1.6rem 0;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2.2rem;
+  color: var(--wheat-dark);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem 2.4rem;
+}
+
+.link,
+.textButton {
+  transition: color 0.2s;
+}
+
+.link:hover,
+.textButton:hover {
+  color: var(--wheat-dark);
+}
+
+.user {
+  color: var(--muted);
+}
+
+/* ログアウトは form の button だが、見た目はリンクと同じにする */
+.textButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* 会員登録だけ、目立つボタンにする */
+.button {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  border-radius: 99.9rem;
+  background: var(--wheat-dark);
+  color: var(--white);
+  font-weight: 700;
+  transition: opacity 0.2s;
+}
+
+.button:hover {
+  opacity: 0.85;
+}

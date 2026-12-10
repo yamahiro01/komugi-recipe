@@ -1,0 +1,17 @@
+.badge {
+  align-self: flex-start;
+  padding: 0.2rem 1.2rem;
+  border-radius: 99.9rem;
+  font-size: max(1.2rem, 11px);
+  font-weight: 700;
+}
+
+.member {
+  background: var(--wheat-dark);
+  color: var(--white);
+}
+
+.free {
+  border: 1px solid var(--line);
+  background: var(--cream);
+}

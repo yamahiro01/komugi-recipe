@@ -5,6 +5,7 @@ import {
     updatePassword,
     type UpdatePasswordState,
 } from "@/app/reset-password/update/actions";
+import form from "@/styles/form.module.css";
 
 const initialState: UpdatePasswordState = {};
 
@@ -15,10 +16,11 @@ export function UpdatePasswordForm() {
     );
 
     return (
-        <form action={formAction}>
-            <label>
-                新しいパスワード（8文字以上）
+        <form action={formAction} className={form.form}>
+            <label className={form.field}>
+                <span className={form.label}>新しいパスワード（8文字以上）</span>
                 <input
+                    className={form.input}
                     name="password"
                     type="password"
                     autoComplete="new-password"
@@ -26,9 +28,10 @@ export function UpdatePasswordForm() {
                     required
                 />
             </label>
-            <label>
-                新しいパスワード（確認）
+            <label className={form.field}>
+                <span className={form.label}>新しいパスワード（確認）</span>
                 <input
+                    className={form.input}
                     name="password_confirm"
                     type="password"
                     autoComplete="new-password"
@@ -37,9 +40,13 @@ export function UpdatePasswordForm() {
                 />
             </label>
 
-            {state.error && <p role="alert">{state.error}</p>}
+            {state.error && (
+                <p role="alert" className={form.error}>
+                    {state.error}
+                </p>
+            )}
 
-            <button type="submit" disabled={pending}>
+            <button type="submit" className={`btn ${form.submit}`} disabled={pending}>
                 {pending ? "変更中…" : "パスワードを変更する"}
             </button>
         </form>

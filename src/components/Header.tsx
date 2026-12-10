@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/app/auth/actions";
+import styles from "@/components/Header.module.css";
 
 export async function Header() {
     const supabase = await createClient();
@@ -19,25 +20,39 @@ export async function Header() {
     }
 
     return (
-        <header>
-            <Link href="/">料理教室こむぎ</Link>
-            <nav>
-                <Link href="/articles">レシピ一覧</Link>
-                {userId ? (
-                    <>
-                        <span>{displayName ?? "会員"} さん</span>
-                        <Link href="/mypage">マイページ</Link>
-                        <form action={logout}>
-                            <button type="submit">ログアウト</button>
-                        </form>
-                    </>
-                ) : (
-                    <>
-                        <Link href="/login">ログイン</Link>
-                        <Link href="/signup">会員登録</Link>
-                    </>
-                )}
-            </nav>
+        <header className={styles.header}>
+            <div className={`container ${styles.inner}`}>
+                <Link href="/" className={styles.logo}>
+                    料理教室こむぎ
+                </Link>
+                <nav className={styles.nav}>
+                    <Link href="/articles" className={styles.link}>
+                        レシピ一覧
+                    </Link>
+                    {userId ? (
+                        <>
+                            <span className={styles.user}>{displayName ?? "会員"} さん</span>
+                            <Link href="/mypage" className={styles.link}>
+                                マイページ
+                            </Link>
+                            <form action={logout}>
+                                <button type="submit" className={styles.textButton}>
+                                    ログアウト
+                                </button>
+                            </form>
+                        </>
+                    ) : (
+                        <>
+                            <Link href="/login" className={styles.link}>
+                                ログイン
+                            </Link>
+                            <Link href="/signup" className={styles.button}>
+                                会員登録
+                            </Link>
+                        </>
+                    )}
+                </nav>
+            </div>
         </header>
     );
 }

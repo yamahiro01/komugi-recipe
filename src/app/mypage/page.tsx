@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { formatDateJst } from "@/lib/date";
 import { openPortal } from "@/app/mypage/actions";
 import { isDemoUser } from "@/lib/demo";
+import styles from "@/app/mypage/page.module.css";
 
 export const metadata: Metadata = {
     title: "マイページ",
@@ -38,26 +39,40 @@ export default async function MyPage() {
         list.find((item) => item.status === "active") ?? list[0] ?? null;
     const isDemo = isDemoUser(userId, process.env.DEMO_USER_ID);
     return (
-        <main>
-            <h1>マイページ</h1>
-            <p>メールアドレス：{data?.claims.email}</p>
-            <section>
-                <h2>ご契約</h2>
-                {error ? (
-                    <p>契約の情報を読み込めませんでした。時間をおいて開き直してください。</p>
-                ) : (
-                    <SubscriptionStatus subscription={subscription} />
-                )}
-                {subscription &&
-                    (isDemo ? (
-                        <p>デモ用アカウントのため、契約の確認・解約はできません。</p>
+        <main className="page">
+            <div className={`container ${styles.inner}`}>
+                <h1 className="page-title">マイページ</h1>
+
+                <section className={styles.card}>
+                    <h2 className={styles.cardTitle}>アカウント</h2>
+                    <dl className={styles.list}>
+                        <dt>メールアドレス</dt>
+                        <dd>{data?.claims.email}</dd>
+                    </dl>
+                </section>
+
+                <section className={styles.card}>
+                    <h2 className={styles.cardTitle}>ご契約</h2>
+                    {error ? (
+                        <p>契約の情報を読み込めませんでした。時間をおいて開き直してください。</p>
                     ) : (
-                        <form action={openPortal}>
-                            <button type="submit">契約の確認・解約</button>
-                        </form>
-                    ))
-                }
-            </section>
+                        <SubscriptionStatus subscription={subscription} />
+                    )}
+                    {subscription &&
+                        (isDemo ? (
+                            <p className={styles.note}>
+                                デモ用アカウントのため、契約の確認・解約はできません。
+                            </p>
+                        ) : (
+                            <form action={openPortal} className={styles.action}>
+                                <button type="submit" className="btn btn-sub">
+                                    契約の確認・解約
+                                </button>
+                            </form>
+                        ))
+                    }
+                </section>
+            </div>
         </main>
     );
 }

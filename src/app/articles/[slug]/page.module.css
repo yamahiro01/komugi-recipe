@@ -1,0 +1,128 @@
+/* 読みやすい横幅にしぼる */
+.inner {
+  max-width: 72rem;
+}
+
+.header {
+  margin-bottom: 4rem;
+  padding-bottom: 2.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.title {
+  margin: 1.2rem 0 0.8rem;
+  font-size: 3.2rem;
+}
+
+.date {
+  font-size: max(1.2rem, 11px);
+  color: var(--muted);
+}
+
+/* ===== WordPress の本文 ===== */
+.content {
+  font-size: max(1.6rem, 14px);
+  line-height: 1.9;
+}
+
+.content > * + * {
+  margin-top: 1.6rem;
+}
+
+.content h2 {
+  margin-top: 4.8rem;
+  padding-left: 1.2rem;
+  border-left: 0.4rem solid var(--wheat);
+  font-size: 2.4rem;
+}
+
+.content h3 {
+  margin-top: 3.2rem;
+  font-size: 2rem;
+}
+
+.content > :first-child {
+  margin-top: 0;
+}
+
+.content ul {
+  padding-left: 2.4rem;
+  list-style: disc;
+}
+
+.content ol {
+  padding-left: 2.4rem;
+  list-style: decimal;
+}
+
+.content li + li {
+  margin-top: 0.4rem;
+}
+
+.content img {
+  height: auto;
+  border-radius: 0.8rem;
+}
+
+.content a {
+  color: var(--wheat-dark);
+  text-decoration: underline;
+}
+
+/* WordPress のスペーサーは使わず、見出しの余白にまかせる */
+.content :global(.wp-block-spacer) {
+  display: none;
+}
+
+/* 編集画面でインラインコードになっても、本文と同じ見た目にする */
+.content code {
+  font: inherit;
+  background: none;
+}
+
+/* ===== 会員限定の案内 ===== */
+.notice {
+  margin-top: 4rem;
+  padding: 4rem 3.2rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  text-align: center;
+}
+
+.noticeTitle {
+  margin-bottom: 1.2rem;
+  font-size: 2.2rem;
+}
+
+.noticeActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-top: 2.4rem;
+}
+
+.back {
+  margin-top: 6.4rem;
+  text-align: center;
+}
+
+.back a {
+  color: var(--wheat-dark);
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .title {
+    font-size: 2.4rem;
+  }
+
+  .content h2 {
+    font-size: 2rem;
+  }
+
+  .notice {
+    padding: 3.2rem 2rem;
+  }
+}
