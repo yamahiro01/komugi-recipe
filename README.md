@@ -54,7 +54,7 @@ flowchart LR
     N -->|ログイン・契約の確認| S[("Supabase<br/>Auth / DB")]
     N -->|記事を取得| W["WordPress<br/>（記事の管理）"]
     N -->|決済・解約の画面へ| ST["Stripe<br/>（テストモード）"]
-    ST -->|Webhook（決済・更新・解約）| N
+    ST -->|Webhook<br/>（決済・更新・解約）| N
     N -->|契約状況を書きこむ| S
     S -->|確認メール| R["Resend"]
     V["Vercel Schedules"] -->|毎日1回| N
